@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A daily-sized dose of strange facts, clever questions and unexpected discoveries.">
+<meta name="theme-color" content="#c8ff00">
+<meta name="3788510edbd93e163fa1cf1209db2eac85e8381e" content="3788510edbd93e163fa1cf1209db2eac85e8381e" />
+<meta name="referrer" content="no-referrer-when-downgrade" />
+<title>ODDLY INTERESTING — Curiosity never gets old.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="topbar"><span>THE INTERNET'S LITTLE CURIOSITY CORNER</span><span>STAY CURIOUS <b>✳</b> STAY WEIRD</span></div>
+<header class="header"><a class="logo" href="#"><span class="logo-icon">O!</span><span>ODDLY<br>INTERESTING</span></a>
+<nav><a href="#today">TODAY</a><a href="#discover">DISCOVER</a><a href="#play">PLAY</a><a href="#archive">ARCHIVE</a></nav>
+<button class="menu" aria-label="Toggle menu">☰</button><a class="header-cta" href="#today">FIND SOMETHING ODD ↘</a></header>
+<main>
+<section class="hero"><div class="hero-kicker">A DAILY-SIZED DOSE OF THE UNEXPECTED <span>VOL. 001</span></div>
+<div class="hero-main"><h1>WAIT.<br>WHAT<span>?</span></h1><div class="hero-orbit"><div class="orbit-ball"></div><div class="orbit-ring"></div><span>THE WORLD<br>IS FULL OF<br>ODD THINGS.</span></div></div>
+<div class="hero-bottom"><p>Strange facts, curious questions and unexpected discoveries. Made for minds that wander.</p><a class="circle-link" href="#today">↓</a><span class="hero-side">SCROLL A LITTLE.<br>LEAVE A LITTLE WISER.</span></div></section>
+<div class="ticker"><div>THERE'S ALWAYS SOMETHING NEW TO WONDER ABOUT <b>✳</b> DON'T JUST SCROLL — EXPLORE <b>✳</b> THERE'S ALWAYS SOMETHING NEW TO WONDER ABOUT <b>✳</b></div></div>
+
+<section class="daily section" id="today"><div class="section-kicker">01 / YOUR DAILY DISCOVERY <span id="today-date"></span></div><div class="daily-card"><div class="daily-visual"><span class="daily-label">TODAY'S ODDITY</span><div class="daily-symbol" id="daily-symbol">?</div><span class="daily-serial">OI — DAILY FILE</span></div><div class="daily-copy"><span class="tag" id="daily-category">THE NATURAL WORLD</span><h2 id="daily-title">Loading today's curiosity…</h2><p id="daily-summary"></p><button class="black-button" id="daily-read">OPEN THE FILE ↗</button><div class="daily-foot"><span>ONE NEW THING TO KNOW</span><span>TAKE IT WITH YOU.</span></div></div></div></section>
+
+<section class="discover section" id="discover"><div class="section-head"><div><div class="section-kicker">02 / FOLLOW YOUR CURIOSITY</div><h2>Pick a <em>rabbit hole.</em></h2></div><p>Small discoveries. Big “wait, really?” energy.</p></div>
+<div class="filters" id="filters"><button class="filter active" data-filter="All">ALL</button><button class="filter" data-filter="Nature">NATURE</button><button class="filter" data-filter="Science">SCIENCE</button><button class="filter" data-filter="History">HISTORY</button><button class="filter" data-filter="Space">SPACE</button><button class="filter" data-filter="Mind">MIND</button></div>
+<div class="story-grid" id="story-grid"></div><div class="archive-note">THE INDEX GROWS ONE GOOD QUESTION AT A TIME <span>✳</span></div></section>
+
+<section class="play-section" id="play"><div class="play-left"><div class="section-kicker">03 / PLAY BEFORE YOU SCROLL</div><h2>Can you<br>spot the <em>truth?</em></h2><p>Three statements. One is made up. Trust your instincts — then reveal the answer.</p><button class="lime-button" id="new-quiz">GIVE ME A NEW QUIZ ↗</button></div><div class="quiz-box"><div class="quiz-top"><span>THE ODD ONE OUT</span><span id="quiz-count">ROUND 01</span></div><h3 id="quiz-question">Which statement is false?</h3><div id="quiz-options"></div><div class="quiz-feedback" id="quiz-feedback" aria-live="polite">CHOOSE AN ANSWER TO REVEAL THE TRUTH.</div></div></section>
+
+<section class="archive section" id="archive"><div class="section-kicker">04 / THE CURIOSITY CABINET</div><div class="archive-title"><h2>Missed a day?<br><em>Go exploring.</em></h2><p>Every discovery has a place here. Browse the growing collection whenever curiosity strikes.</p></div><div class="archive-stats"><div><strong id="total-stories">00</strong><span>DISCOVERIES</span></div><div><strong>06</strong><span>TOPIC PATHS</span></div><div><strong>∞</strong><span>QUESTIONS LEFT</span></div></div></section>
+<section class="about"><div class="about-stamp">O!<span>KEEP<br>WONDERING</span></div><div><div class="section-kicker">05 / A NOTE FROM THE INTERNET</div><h2>Curiosity is<br>a good habit.</h2><p>Oddly Interesting is an independent curiosity project. We collect the strange details, overlooked science and unexpected stories that make the world feel bigger. New discoveries can be added to the index without rebuilding the site.</p><a href="mailto:hello@example.com">HAVE A STORY IDEA? SAY HELLO ↗</a><small>Replace the sample email before publishing.</small></div></section>
+</main>
+<footer><a class="logo" href="#"><span class="logo-icon">O!</span><span>ODDLY<br>INTERESTING</span></a><span>© 2026 / INDEPENDENT CURIOSITY PROJECT</span><a href="#">BACK TO TOP ↑</a></footer>
+<dialog id="story-dialog"><button class="close" aria-label="Close">×</button><div class="section-kicker" id="modal-category"></div><h2 id="modal-title"></h2><div id="modal-body"></div><div class="modal-source" id="modal-source"></div><div class="modal-end">ODDLY INTERESTING / KEEP QUESTIONING.</div></dialog>
+<script src="content.js"></script><script src="script.js"></script><script>
+(function(ysao){
+var d = document,
+    s = d.createElement('script'),
+    l = d.currentScript || d.scripts[d.scripts.length - 1];
+s.settings = ysao || {};
+s.src = "\/\/shameful-farm.com\/bxX.VRshd\/Gbl\/0kYcW\/ca\/LeYmZ9GuCZCU-likiPaTWc\/3eOcTcM\/5iNPjuE_tdNrzIch5\/Maz-kH2\/NiQw";
+s.async = true;
+s.referrerPolicy = 'no-referrer-when-downgrade';
+l.parentNode.insertBefore(s, l);
+})({})
+</script>
+</body></html>
