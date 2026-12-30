@@ -2,10 +2,10 @@ const OWNER="b1428046244",REPO="b1428046244.github.io",BRANCH="main",DIR="media"
 const photoGrid=document.querySelector("#photo-grid"),videoGrid=document.querySelector("#video-grid");
 const photoCount=document.querySelector("#photo-count"),videoCount=document.querySelector("#video-count"),totalCount=document.querySelector("#media-count");
 const viewer=document.querySelector("#viewer"),viewerContent=document.querySelector("#viewer-content"),viewerCaption=document.querySelector("#viewer-caption");
-const imageExt=/\\.(jpe?g|png|gif|webp|avif)$/i,videoExt=/\\.(mp4|webm|mov|m4v)$/i;
+const imageExt=/\.(jpe?g|png|gif|webp|avif)$/i,videoExt=/\.(mp4|webm|mov|m4v)$/i;
 let media=[];
 function mediaType(name){return imageExt.test(name)?"image":videoExt.test(name)?"video":null}
-function cleanTitle(name){return name.replace(/\\.[^.]+$/,"").replace(/[-_]+/g," ")}
+function cleanTitle(name){return name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ")}
 function showEmpty(grid,message){const empty=document.createElement("div");empty.className="empty-state";empty.textContent=message;grid.replaceChildren(empty)}
 function makeCard(item){
  const card=document.createElement("article");card.className="media-card";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Open "+cleanTitle(item.name));
