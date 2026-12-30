@@ -26,3 +26,11 @@
 #photos,#videos{scroll-margin-top:112px}
 @media(max-width:760px){.site-header{height:auto;min-height:76px;gap:12px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}.site-header nav{display:flex;gap:14px;order:3;width:100%;justify-content:center;border-top:1px solid #38272e;padding-top:8px}.site-header nav a{font-size:8px}.library-section{padding:58px 5%}.library-nav{gap:8px}.library-nav a{padding:11px 12px;gap:12px}.collection-heading{gap:12px}}
 @media(max-width:520px){.upload-link{font-size:7px;padding:9px}.library-nav{align-items:stretch}.library-nav a{flex:1;justify-content:space-between;font-size:8px}#media-count{width:100%;margin:4px 0 0}.collection-heading h3{font-size:38px}.video-grid .media-frame{aspect-ratio:16/11}}
+
+/* Desktop video viewer: preserve the video's native aspect ratio */
+#viewer #viewer-content{display:flex;justify-content:center;align-items:center;width:100%;min-width:0}
+#viewer video.viewer-media{width:auto;height:auto;max-width:100%;max-height:72vh;object-fit:contain;aspect-ratio:auto;background:#000}
+@media(min-width:761px){
+  #viewer{width:min(1100px,calc(100% - 48px))}
+  #viewer video.viewer-media{max-width:100%;max-height:calc(90vh - 110px)}
+}
