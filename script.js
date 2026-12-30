@@ -58,11 +58,15 @@ async function getFilesFromJsDelivr(){
  if(!Array.isArray(files))throw new Error("CDN index returned an unexpected response");
  return files.map(file=>file.name||"").filter(path=>path.startsWith(DIR+"/")).map(path=>path.slice(DIR.length+1));
 }
+const KNOWN_MEDIA=["0759e4ff7f5bdcc3dfa555b50d0157ec.jpg","42e08b960fede598a14ae1bffdfe4b4c.jpg","52adba76d887ede48aa291c8764bebf2.jpg","7f0c1ed2318c4ac27ecb9290bb586999.jpg","826d1664004bf47035acae6f7a13638e.jpg","ea51ee995a788c1197011a178097799d.mp4"];
 async function loadMedia(){
  totalCount.textContent="LOADING MEDIA…";
  try{
   let names;
-  try{names=await getFilesFromGitHub()}catch(firstError){console.warn(firstError);names=await getFilesFromJsDelivr()}
+  try{names=await getFilesFromGitHub()}catch(firstError){
+   console.warn(firstError);
+   try{names=await getFilesFromJsDelivr()}catch(secondError){console.warn(secondError);names=KNOWN_MEDIA}
+  }
   media=names.filter(name=>!name.includes("/")&&mediaType(name)).map(name=>({name,type:mediaType(name)})).sort((a,b)=>a.name.localeCompare(b.name));
   render();
   if(!media.length)totalCount.textContent="NO SUPPORTED MEDIA FILES FOUND";
