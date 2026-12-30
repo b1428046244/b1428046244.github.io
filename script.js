@@ -1,29 +1,10 @@
-const data=window.ODD_CONTENT;
-const dialog=document.querySelector("#story-dialog");
-const date=new Date();document.querySelector("#today-date").textContent=date.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"}).toUpperCase();
-const dayNumber=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000);
-let currentDaily=data.stories[((dayNumber%data.stories.length)+data.stories.length)%data.stories.length];
-function openStory(story){
- document.querySelector("#modal-category").textContent=story.category.toUpperCase()+" / FIELD NOTE";
- document.querySelector("#modal-title").textContent=story.title;
- document.querySelector("#modal-body").innerHTML=story.body.map(p=>`<p>${p}</p>`).join("");
- document.querySelector("#modal-source").textContent=story.source||"Source note: add a reliable reference before publication.";
- dialog.showModal();
-}
-document.querySelector("#daily-symbol").textContent=currentDaily.symbol;
-document.querySelector("#daily-category").textContent=currentDaily.category.toUpperCase();
-document.querySelector("#daily-title").textContent=currentDaily.title;
-document.querySelector("#daily-summary").textContent=currentDaily.summary;
-document.querySelector("#daily-read").addEventListener("click",()=>openStory(currentDaily));
-function renderStories(filter="All"){
- const list=filter==="All"?data.stories:data.stories.filter(s=>s.category===filter);
- document.querySelector("#story-grid").innerHTML=list.map(s=>`<article class="story-card"><div class="story-art" style="background:${s.color}"><span class="art-label">${s.category.toUpperCase()} / OI FILE</span><span class="symbol">${s.symbol}</span></div><div class="story-content"><div class="story-meta"><span>${s.category.toUpperCase()}</span><span>FIELD NOTE</span></div><h3>${s.title}</h3><p>${s.summary}</p><button data-story="${s.id}">READ THE DISCOVERY <b>↗</b></button></div></article>`).join("");
- document.querySelectorAll("[data-story]").forEach(b=>b.addEventListener("click",()=>openStory(data.stories.find(s=>s.id===b.dataset.story))));
-}
-renderStories();document.querySelector("#total-stories").textContent=String(data.stories.length).padStart(2,"0");
-document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".filter.active").classList.remove("active");b.classList.add("active");renderStories(b.dataset.filter)}));
-document.querySelector(".close").addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
-let quizIndex=0,answered=false;
-function showQuiz(){answered=false;const q=data.quizzes[quizIndex%data.quizzes.length];document.querySelector("#quiz-count").textContent="ROUND "+String(quizIndex+1).padStart(2,"0");document.querySelector("#quiz-question").textContent=q.q;document.querySelector("#quiz-feedback").textContent="CHOOSE AN ANSWER TO REVEAL THE TRUTH.";document.querySelector("#quiz-options").innerHTML=q.options.map((o,i)=>`<button class="quiz-option" data-answer="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("");document.querySelectorAll(".quiz-option").forEach(b=>b.addEventListener("click",()=>{if(answered)return;answered=true;const chosen=Number(b.dataset.answer);document.querySelectorAll(".quiz-option").forEach(x=>{x.disabled=true;if(Number(x.dataset.answer)===q.answer)x.classList.add("correct")});if(chosen!==q.answer)b.classList.add("wrong");document.querySelector("#quiz-feedback").textContent=(chosen===q.answer?"NICE SPOT. ":"NOT QUITE. ")+q.explain;}));}
-showQuiz();document.querySelector("#new-quiz").addEventListener("click",()=>{quizIndex++;showQuiz()});
-const menu=document.querySelector(".menu");menu.addEventListener("click",()=>document.querySelector(".header").classList.toggle("nav-open"));document.querySelectorAll(".header nav a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".header").classList.remove("nav-open")));
+const OWNER="b1428046244",REPO="b1428046244.github.io",BRANCH="main",DIR="media";
+const grid=document.querySelector("#gallery-grid"),count=document.querySelector("#media-count"),viewer=document.querySelector("#viewer"),vc=document.querySelector("#viewer-content"),cap=document.querySelector("#viewer-caption");
+let items=[],filter="all";const imgExt=/\.(jpe?g|png|gif|webp|avif)$/i,vidExt=/\.(mp4|webm|mov|m4v)$/i;
+function type(n){return imgExt.test(n)?"image":vidExt.test(n)?"video":null}
+function title(n){return n.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ")}
+function render(){const list=items.filter(x=>filter==="all"||x.type===filter);count.textContent=list.length+" FILES";if(!list.length){grid.innerHTML='<div class="empty-state">THE GALLERY IS READY FOR ITS FIRST UPLOAD.<br>Use UPLOAD MEDIA to add photos or videos from your GitHub account.</div>';return}grid.innerHTML=list.map(x=>'<article class="media-card" data-name="'+x.name.replace(/"/g,"&quot;")+'"><div class="media-frame">'+(x.type==="image"?'<img loading="lazy" src="'+x.url+'" alt="">':'<video muted playsinline preload="metadata" src="'+x.url+'"></video>')+'</div><div class="media-info"><span>'+title(x.name).toUpperCase()+'</span><span>'+x.type.toUpperCase()+'</span></div></article>').join("");grid.querySelectorAll(".media-card").forEach(el=>el.addEventListener("click",()=>open(items.find(x=>x.name===el.dataset.name))))}
+function open(x){vc.innerHTML=x.type==="image"?'<img class="viewer-media" src="'+x.url+'" alt="">':'<video class="viewer-media" controls playsinline src="'+x.url+'"></video>';cap.textContent=title(x.name);viewer.showModal()}
+document.querySelector(".viewer-close").addEventListener("click",()=>{viewer.close();vc.innerHTML=""});viewer.addEventListener("click",e=>{if(e.target===viewer){viewer.close();vc.innerHTML=""}});
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".filter.active").classList.remove("active");b.classList.add("active");filter=b.dataset.filter;render()}));
+async function load(){try{const r=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+DIR+"?ref="+BRANCH);if(!r.ok)throw Error("HTTP "+r.status);const files=await r.json();items=files.filter(f=>f.type==="file"&&type(f.name)).map(f=>({name:f.name,url:f.download_url,type:type(f.name)})).sort((a,b)=>a.name.localeCompare(b.name));render()}catch(e){count.textContent="UNAVAILABLE";grid.innerHTML='<div class="empty-state">Could not load the gallery. Please refresh later.</div>';console.error(e)}}load();
